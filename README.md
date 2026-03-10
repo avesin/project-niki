@@ -14,7 +14,7 @@ NIKI is a personal productivity, journaling, and stand-up comedy management app 
     * `intl` (For Date/Time formatting)
 
 ## 🏗️ Architecture Highlights
-Built with an "Android Lead" mindset, translating native best practices into the Flutter ecosystem:
+Built with translating native best practices into the Flutter ecosystem:
 * **Stateless UI:** Complete elimination of `StatefulWidget` for navigation, fully relying on Riverpod `StateProvider`.
 * **Reactive Streams:** Utilizing Isar's `watch()` combined with Riverpod's `StreamProvider`. The UI automatically updates (rebuilds) when database records change, eliminating the need for manual `refresh()` or `setState()`.
 * **Nested Scaffolds:** Custom implementation to place the Navigation Drawer *underneath* a static AppBar, using `GlobalKey<ScaffoldState>`.
