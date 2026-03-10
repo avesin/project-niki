@@ -227,6 +227,3 @@ For major changes, please open an issue first to discuss what you would like to 
 For issues, feature requests, or suggestions, please open a GitHub issue in this repository.
 
 ---
-
-**Built with ❤️ using Flutter and Dart**
-```
