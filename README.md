@@ -2,23 +2,24 @@
 
 *NIKI is derived from the Japanese word "nikki" (日記), which translates to "diary" or "journal."*
 
-NIKI is a personal productivity, journaling, and stand-up comedy management app built with Flutter. Designed with a clean architecture, reactive state management, and an offline-first database, it serves as a blazing-fast digital pocket companion for your daily thoughts and creative bits.
+NIKI is a personal productivity, journaling, and stand-up comedy management app built with Flutter. Designed with a clean MVVM architecture, reactive state management, and an offline-first database, it serves as a blazing-fast digital pocket companion for your daily thoughts and creative bits.
 
 ## 🚀 Tech Stack
 * **Framework:** Flutter (Material 3)
+* **Architecture Pattern:** MVVM (Model-View-ViewModel)
 * **State Management & DI:** [Riverpod](https://riverpod.dev/) (`flutter_riverpod`)
 * **Local Database:** [Isar Database](https://isar.dev/) (NoSQL, Rust-based, blazing fast)
 * **Key UI Packages:**
-    * `grouped_list` (For sticky header list views)
-    * `flutter_speed_dial` (For Expandable FAB / Speed Dial)
-    * `intl` (For Date/Time formatting)
+  * `grouped_list` (For sticky header list views)
+  * `flutter_speed_dial` (For Expandable FAB / Speed Dial)
+  * `intl` (For Date/Time formatting)
 
 ## 🏗️ Architecture Highlights
-Built with translating native best practices into the Flutter ecosystem:
-* **Stateless UI:** Complete elimination of `StatefulWidget` for navigation, fully relying on Riverpod `StateProvider`.
-* **Reactive Streams:** Utilizing Isar's `watch()` combined with Riverpod's `StreamProvider`. The UI automatically updates (rebuilds) when database records change, eliminating the need for manual `refresh()` or `setState()`.
-* **Nested Scaffolds:** Custom implementation to place the Navigation Drawer *underneath* a static AppBar, using `GlobalKey<ScaffoldState>`.
-* **Keyboard-Safe Bottom Sheets:** Dynamic `viewInsets.bottom` handling combined with `SingleChildScrollView` to prevent keyboard overlap during data entry.
+The application strictly follows the **MVVM (Model-View-ViewModel)** architectural pattern to ensure separation of concerns, testability, and scalability:
+* **Model (Data Layer):** Powered by Isar Database and Repository classes. This layer handles all local data operations, offline-first logic, and data mapping.
+* **ViewModel (Logic Layer):** Implemented using Riverpod (Providers/Notifiers). It acts as the bridge between the View and the Model, holding the UI state (such as `AsyncValue`), processing business logic, and exposing reactive data streams.
+* **View (UI Layer):** Fully declarative and reactive Flutter widgets (primarily `ConsumerWidget`). The View strictly observes the ViewModel for state changes and delegates all user actions back to the ViewModel without containing any business logic.
+* **Reactive UI:** Utilizing Isar's `watch()` combined with Riverpod's `StreamProvider` to automatically emit state changes to the UI whenever database records are updated, eliminating manual `setState()` calls.
 
 ## 🌟 Core Features
 
@@ -67,7 +68,7 @@ flutter run
 ```
 
 ## 🐛 Known Android Troubleshooting
-**Issue:** Gradle `assembleDebug` hangs infinitely or throws a `Namespace not specified` error for legacy plugins (like `isar_flutter_libs`).
+**Issue:** Gradle `assembleDebug` hangs infinitely or throws a `Namespace not specified` error for legacy plugins.
 
 **Solution:** A custom Kotlin DSL script has been injected into `android/build.gradle.kts` to automatically provide namespaces for older Flutter plugins complying with AGP 8.0+:
 
